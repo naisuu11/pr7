@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фильмотека - расширенный поиск</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.15.22/dist/css/uikit.min.css" />
+</head>
+<body>
+
+<div class="uk-container uk-margin-top">
+
+    <h1> Фильмотека - Расширенный поиск</h1>
+
+    <form method="get" class="uk-grid-small" uk-grid>
+        <div class="uk-width-1-3@s">
+            <label>Жанр</label>
+            <select name="genre" class="uk-select">
+                <option value="">Все</option>
+                {% for g in genres %}
+                    <option value="{{ g }}" {% if selected_genre == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="uk-width-1-3@s">
+            <label>Год выхода (от)</label>
+            <input type="number" name="year_min" min="1900" max="2100" class="uk-input" value="{{ year_min }}">
+        </div>
+
+        <div class="uk-width-1-3@s">
+            <label>Год выхода (до)</label>
+            <input type="number" name="year_max" min="1900" max="2100" class="uk-input" value="{{ year_max }}">
+        </div>
+
+        <div class="uk-width-1-3@s">
+            <label>Рейтинг (от)</label>
+            <input type="number" step="0.1" min="0" max="10" name="rating_min" class="uk-input" value="{{ rating_min }}">
+        </div>
+
+        <div class="uk-width-1-3@s">
+            <label>Рейтинг (до)</label>
+            <input type="number" step="0.1" min="0" max="10" name="rating_max" class="uk-input" value="{{ rating_max }}">
+        </div>
+
+        <div class="uk-width-1-1@s">
+            <button type="submit" class="uk-button uk-button-primary uk-width-1-4@s">Поиск</button>
+            <a href="{% url 'film_list' %}" class="uk-button uk-button-default uk-margin-left">Сбросить</a>
+        </div>
+    </form>
+
+    <hr>
+
+    <div uk-grid class="uk-child-width-1-3@m uk-child-width-1-2@s uk-grid-small uk-grid-match">
+        {% for film in films %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+                    <h3 class="uk-card-title">{{ film.title }}</h3>
+                    <p><strong>Режиссер:</strong> {{ film.director }}</p>
+                    <p><strong>Жанр:</strong> {{ film.genre }}</p>
+                    <p><strong>Год:</strong> {{ film.year }}</p>
+                    <p><strong>Рейтинг:</strong> {{ film.rating }}</p>
+                    <p><strong>Длительность:</strong> {{ film.duration }} мин</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>Фильмы не найдены.</p>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="{% url 'film_list' %}">На главную</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.15.22/dist/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.15.22/dist/js/uikit-icons.min.js"></script>
+
+</body>
+</html>
